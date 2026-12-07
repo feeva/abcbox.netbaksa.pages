@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  Play 스토어 그래픽 이미지(feature graphic) 1024×500 원본.
+  언어는 주소의 ?lang=ko|en|vi|zh 로 고른다. PNG는 render.sh로 뽑는다.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1024px; height: 500px; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #3EDCC4 0%, #1DBFAE 55%, #0FA39A 100%);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: #13202B;
+  }
+  body.vi { font-family: "Segoe UI", "Noto Sans", sans-serif; }
+  body.zh { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+
+  /* 캐릭터 뒤의 밝은 원 */
+  .halo {
+    position: absolute; right: 70px; top: 50%; width: 420px; height: 420px;
+    margin-top: -210px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.18) 60%, rgba(255,255,255,0) 72%);
+  }
+  .character {
+    position: absolute; right: 80px; top: 50%; width: 400px; height: 400px; margin-top: -200px;
+    filter: drop-shadow(0 10px 18px rgba(8, 70, 66, 0.28));
+  }
+
+  .text { position: absolute; left: 80px; top: 50%; transform: translateY(-50%); width: 470px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 3px 8px rgba(8,70,66,0.25); }
+  .brand span { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  .headline { font-size: 54px; font-weight: 800; line-height: 1.18; letter-spacing: -1px; margin: 0; }
+  .sub { margin-top: 20px; font-size: 23px; font-weight: 500; line-height: 1.4; color: #0E3A3A; }
+  body.en .headline, body.vi .headline { letter-spacing: -0.5px; }
+  body.vi .headline { font-size: 48px; }
+  body.vi .sub, body.en .sub { font-size: 22px; }
+</style>
+</head>
+<body>
+  <div class="halo"></div>
+  <img class="character" src="../images/netbaksa-router-transparent.png" alt="">
+  <div class="text">
+    <div class="brand"><img src="../images/play-icon-512.png" alt=""><span id="name">넷박사</span></div>
+    <h1 class="headline" id="headline"></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+<script>
+  const T = {
+    ko: { name: "넷박사", headline: "우리 집 와이파이<br>보안 점검", sub: "공유기와 연결된 기기까지<br>버튼 하나로 살펴봐요" },
+    en: { name: "NetBaksa", headline: "Home Wi-Fi<br>security check", sub: "Check your router and connected<br>devices with one tap" },
+    vi: { name: "NetBaksa", headline: "Kiểm tra bảo mật<br>Wi-Fi tại nhà", sub: "Kiểm tra router và các thiết bị<br>đã kết nối chỉ với một chạm" },
+    zh: { name: "网博士", headline: "家庭 Wi-Fi<br>安全检查", sub: "一键检查路由器<br>和已连接的设备" },
+  };
+  const lang = new URLSearchParams(location.search).get("lang") || "ko";
+  const t = T[lang] || T.ko;
+  document.body.className = lang;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.getElementById("name").textContent = t.name;
+  document.getElementById("headline").innerHTML = t.headline;
+  document.getElementById("sub").innerHTML = t.sub;
+</script>
+</body>
+</html>
