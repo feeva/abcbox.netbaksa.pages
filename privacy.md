@@ -58,8 +58,8 @@ lang: ko
 
 ## 9. 문의
 
-개인정보 보호 책임자: ABC Box
-연락처: support@abcbox.kr
+- 개인정보 보호 책임자: ABC Box
+- 연락처: support@abcbox.kr
 
 ## 10. 방침의 변경
 
